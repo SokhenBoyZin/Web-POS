@@ -1,0 +1,43 @@
+<div class="table-responsive-lg border rounded-3 overflow-hidden shadow-sm mt-4">
+  <table style="width: 1300px;" class="table mb-0 table-striped table-hover table-bordered">
+    
+    <thead class="table-primary">
+      <tr>
+        <th scope="col">No</th>
+        <th scope="col">Name</th>
+        <th scope="col">Category</th>
+        <th scope="col">Cost</th>
+        <th scope="col">Price</th>
+        <th scope="col">Image</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of productlist; track $index) {
+        <tr>
+          <th>{{ $index + 1 }}</th>
+          <td>{{ item.productName }}</td>
+          <td>{{ item.productCategory }}</td>
+          <td>${{ item.cost }}</td>
+          <td>${{ item.price }}</td>
+          <td>
+            @if (item.image) {
+              <img [src]="item.image" alt="Product Image" style="max-height: 32px; object-fit: contain;" />
+            } @else {
+              <span class="text-muted">No Image</span>
+            }
+          </td>
+          <td>
+            <button class="btn btn-sm btn-info me-2" (click)="onEdit(item)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="onDelete(item.id)">Delete</button>
+          </td> 
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center text-muted p-4">No products found. Add a product to see it here!</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

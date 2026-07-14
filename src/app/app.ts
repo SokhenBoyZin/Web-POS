@@ -1,12 +1,17 @@
-import { Component, signal } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ProductManagement } from './product-management/product-management';
+import { Table } from './table/table';
+import { ProductList } from './ProductModal/ProductList';
+import { ProductService } from './service/product_service/product-service';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, ProductManagement, Table],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('Product_management');
 }
